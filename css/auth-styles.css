@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f2f5;
+}
+
+.auth-container {
+    display: flex;
+    height: auto;
+    width: 85vw;
+    max-width: 1200px;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 2rem 0;
+}
+
+.auth-left {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.art-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.learner-art {
+    background: url('../images/Leaner SignUp.png') center/cover no-repeat;
+}
+
+.seller-art {
+    background: url('../images/Seller SignUp.png') center/cover no-repeat;
+}
+
+.buyer-art {
+    background: url('../images/Buyer SignUp.png') center/cover no-repeat;
+}
+
+.auth-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    background: #ffffff;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-form h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.75rem;
+}
+
+.buyer-title {
+    color: #1f2937;
+}
+
+.auth-subtitle {
+    color: #6b7280;
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.social-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid #e5e7eb;
+    background: white;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #374151;
+    text-align: center;
+}
+
+.social-btn:hover {
+    border-color: #d1d5db;
+    background: #f9fafb;
+}
+
+.social-btn i {
+    font-size: 1.25rem;
+}
+
+.google-btn i { color: #DB4437; }
+.microsoft-btn i { color: #F25022; }
+.x-btn i { color: #000000; }
+.linkedin-btn i { color: #0A66C2; }
+
+.primary-btn {
+    width: 100%;
+    padding: 1rem;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.primary-btn:hover {
+    background: #27ae60;
+}
+
+.buyer-btn {
+    background: #4ade80;
+}
+
+.buyer-btn:hover {
+    background: #22c55e;
+}
+
+.login-text {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.login-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+    .auth-container {
+        flex-direction: column;
+        height: auto;
+        width: 90vw;
+        margin: 2rem 0;
+    }
+
+    .auth-left {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .auth-right {
+        padding: 2rem;
+    }
+
+    .auth-form h1 {
+        font-size: 1.8rem;
+    }
+
+    .auth-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 2rem;
+    }
+}

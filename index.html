@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Innovators</title>
+    <link rel="icon" type="image/png" href="images/nextGen logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/nextGen logo.png" alt="NextGen Innovators">
+                <span>NextGen Innovators</span>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="#" class="nav-link">Web designs</a></li>
+                <li><a href="#" class="nav-link">Mobile designs</a></li>
+                <li><a href="#" class="nav-link">Design principles</a></li>
+                <li><a href="#" class="nav-link">Illustrations</a></li>
+            </ul>
+            <div class="nav-right">
+                <select class="language-select">
+                    <option>English (United States)</option>
+                </select>
+                <button class="sign-in-btn" onclick="showSignupModal()">
+                    <i class="fas fa-user"></i> Sign in or create an account
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div class="hero-content">
+            <div class="user-cards">
+                <div class="user-card sell-card" onclick="window.open('seller-signup.html', '_blank')">
+                    <div class="card-icon"><i class="fas fa-store"></i></div>
+                    <h3>Sell</h3>
+                </div>
+                <div class="user-card buy-card" onclick="window.open('buyer-signup.html', '_blank')">
+                    <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <h3>Buy</h3>
+                </div>
+                <div class="user-card learn-card" onclick="window.open('learner-signup.html', '_blank')">
+                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Learn</h3>
+                </div>
+            </div>
+            <button class="create-account-btn" onclick="showSignupModal()">
+                Create Account <i class="fas fa-arrow-right"></i>
+            </button>
+            <p class="login-text">Already have an account? <a href="#" class="login-link" onclick="showSignupModal(); return false;">Login</a></p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Solutions</a></li>
+                    <li><a href="#">Education</a></li>
+                    <li><a href="#">Team plans</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>About us</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Branding</a></li>
+                    <li><a href="#">Newsroom</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                    <li><a href="#">Affiliates</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Help and support</h4>
+                <ul>
+                    <li><a href="#">Help center</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Privacy & Terms</a></li>
+                    <li><a href="#">Safety information</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="#">Agencies</a></li>
+                    <li><a href="#">Freelancers</a></li>
+                    <li><a href="#">Engineers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section app-downloads">
+                <a href="#" class="app-store-btn">
+                    <i class="fab fa-apple"></i> Download on the App Store
+                </a>
+                <a href="#" class="google-play-btn">
+                    <i class="fab fa-google-play"></i> Get it on Google Play
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

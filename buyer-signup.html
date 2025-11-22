@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Sign Up - NextGen Innovators</title>
+    <link rel="icon" type="image/png" href="images/nextGen logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/auth-styles.css">
+</head>
+<body>
+    <script src="js/auth.js"></script>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="art-image buyer-art"></div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-form">
+                <h1 class="buyer-title">Buyer</h1>
+                <p class="auth-subtitle">Let's create your NextGen account, choose one of the following to continue.</p>
+                
+                <div class="social-buttons">
+                    <button class="social-btn google-btn" onclick="redirectToDashboard('buyer')">
+                        <i class="fab fa-google"></i>
+                        Sign up with Google
+                    </button>
+                    <button class="social-btn microsoft-btn" onclick="redirectToDashboard('buyer')">
+                        <i class="fab fa-microsoft"></i>
+                        Sign up with Microsoft
+                    </button>
+                    <button class="social-btn x-btn" onclick="redirectToDashboard('buyer')">
+                        <i class="fab fa-x-twitter"></i>
+                        Sign up with X
+                    </button>
+                    <button class="social-btn linkedin-btn" onclick="redirectToDashboard('buyer')">
+                        <i class="fab fa-linkedin"></i>
+                        Sign up with LinkedIn
+                    </button>
+                </div>
+                
+                <button class="primary-btn buyer-btn" onclick="redirectToDashboard('buyer')">
+                    Sign Up <i class="fas fa-arrow-right"></i>
+                </button>
+                
+                <p class="login-text">Already have an account? <a href="buyer-dashboard.html" class="login-link">Login</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

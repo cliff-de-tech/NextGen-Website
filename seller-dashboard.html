@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - NextGen Innovators</title>
+    <link rel="icon" type="image/png" href="images/nextGen logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard-styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar seller-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-store"></i>
+                <h2>NextGen Seller</h2>
+            </div>
+            <button class="mobile-sidebar-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="sidebar-nav">
+                <a href="seller-dashboard.html" class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="#marketplace" class="nav-item" onclick="showSection('marketplace'); return false;">
+                    <i class="fas fa-shopping-bag"></i>
+                    Marketplace
+                </a>
+                <a href="#resources" class="nav-item" onclick="showSection('resources'); return false;">
+                    <i class="fas fa-folder-open"></i>
+                    Resources
+                </a>
+                <a href="#messages" class="nav-item" onclick="showSection('messages'); return false;">
+                    <i class="fas fa-comments"></i>
+                    Messages
+                </a>
+                
+                <div class="nav-section">Funding & Event Center</div>
+                <a href="#funding" class="nav-item" onclick="showSection('funding'); return false;">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    Funding requests
+                </a>
+                <a href="#events" class="nav-item" onclick="showSection('events'); return false;">
+                    <i class="fas fa-calendar-alt"></i>
+                    Events
+                </a>
+                
+                <div class="nav-section">ACCOUNT PAGES</div>
+                <a href="#profile" class="nav-item" onclick="showSection('profile'); return false;">
+                    <i class="fas fa-user-tie"></i>
+                    Working Profile
+                </a>
+                <a href="#notifications" class="nav-item" onclick="showSection('notifications'); return false;">
+                    <i class="fas fa-bell"></i>
+                    Notifications
+                </a>
+                <a href="#teacher" class="nav-item" onclick="showSection('teacher'); return false;">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    Become a Teacher
+                </a>
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <h1>Welcome,</h1>
+                    <p>Here's a snapshot of how investor-ready your business is</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-outline"><i class="fas fa-route"></i> Take a tour</button>
+                    <button class="btn-outline"><i class="fas fa-chalkboard-teacher"></i> Become a Teacher</button>
+                    <button class="btn-primary"><i class="fas fa-upload"></i> Upload art</button>
+                </div>
+            </header>
+            
+            <div class="dashboard-grid">
+                <div class="progress-card">
+                    <h3>Setup progress</h3>
+                    <div class="progress-info">
+                        <span>2/4 completed</span>
+                        <span class="progress-percent">60%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    
+                    <div class="progress-items">
+                        <div class="progress-item completed">
+                            <span class="check"><i class="fas fa-check"></i></span>
+                            <div>
+                                <h4>Company profile</h4>
+                                <p>Basic company information</p>
+                            </div>
+                        </div>
+                        <div class="progress-item completed">
+                            <span class="check"><i class="fas fa-check"></i></span>
+                            <div>
+                                <h4>Business Plan</h4>
+                                <p>Upload business plan and financials</p>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <span class="number">3</span>
+                            <div>
+                                <h4>Funding Details</h4>
+                                <p>Define investment requirements</p>
+                            </div>
+                            <button class="continue-btn">continue</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="readiness-card">
+                    <h3>Profile Readiness</h3>
+                    <div class="readiness-chart">
+                        <div class="chart-circle">
+                            <span class="chart-percent">65%</span>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="dot green"></span>
+                                <span>90% Complete Data</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot orange"></span>
+                                <span>48% Traction</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot green"></span>
+                                <span>72% Team</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot red"></span>
+                                <span>Missing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-card">
+                    <h3>Quick Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="fas fa-eye"></i> Profile Views</span>
+                            <span class="stat-value">247</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="fas fa-heart"></i> Investor Interests</span>
+                            <span class="stat-value">12</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="fas fa-envelope"></i> Messages</span>
+                            <span class="stat-value">5</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="fas fa-file"></i> Documents</span>
+                            <span class="stat-value">1 pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="investors-section">
+                <h3>Top Investors</h3>
+                <p>These are the top investors for the past weeks on insights</p>
+                
+                <div class="investors-list">
+                    <div class="investor-item">
+                        <div class="investor-info">
+                            <div class="investor-avatar"><i class="fas fa-briefcase"></i></div>
+                            <div>
+                                <h4>Creative economy & art investors</h4>
+                                <p>Looking for firms focused on early-stage tech startups</p>
+                                <div class="investor-meta">
+                                    <span><i class="fas fa-chart-line"></i> Interested</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> United States</span>
+                                    <span><i class="fas fa-dollar-sign"></i> $500k - $2M</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="connect-btn">Connect</button>
+                    </div>
+                    
+                    <div class="investor-item">
+                        <div class="investor-info">
+                            <div class="investor-avatar"><i class="fas fa-building"></i></div>
+                            <div>
+                                <h4>Sequoia Capital</h4>
+                                <p>Looking for firms focused on early-stage tech startups</p>
+                                <div class="investor-meta">
+                                    <span><i class="fas fa-chart-line"></i> Interested</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> United States</span>
+                                    <span><i class="fas fa-dollar-sign"></i> $500k - $2M</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="connect-btn">Connect</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/dashboard.js"></script>
+    <script src="js/seller-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learner Dashboard - NextGen Innovators</title>
+    <link rel="icon" type="image/png" href="images/nextGen logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard-styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar learner-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>NextGen Learner</h2>
+            </div>
+            <button class="mobile-sidebar-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="sidebar-nav">
+                <a href="learner-dashboard.html" class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="#courses" class="nav-item" onclick="showSection('courses'); return false;">
+                    <i class="fas fa-book"></i>
+                    Courses
+                </a>
+                <a href="#resources" class="nav-item" onclick="showSection('resources'); return false;">
+                    <i class="fas fa-folder-open"></i>
+                    Resources
+                </a>
+                <a href="#messages" class="nav-item" onclick="showSection('messages'); return false;">
+                    <i class="fas fa-comments"></i>
+                    Messages
+                </a>
+                
+                <div class="nav-section">DATA CENTER</div>
+                <a href="#completed" class="nav-item" onclick="showSection('completed'); return false;">
+                    <i class="fas fa-check-circle"></i>
+                    Courses Completed
+                </a>
+                <a href="#certificates" class="nav-item" onclick="showSection('certificates'); return false;">
+                    <i class="fas fa-certificate"></i>
+                    Certificates
+                </a>
+                
+                <div class="nav-section">ACCOUNT PAGES</div>
+                <a href="#profile" class="nav-item" onclick="showSection('profile'); return false;">
+                    <i class="fas fa-user"></i>
+                    Studies Profile
+                </a>
+                <a href="#notifications" class="nav-item" onclick="showSection('notifications'); return false;">
+                    <i class="fas fa-bell"></i>
+                    Notifications
+                </a>
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <h1>Business Profile</h1>
+                    <p>Manage your company information and documentation</p>
+                </div>
+                <button class="edit-profile-btn">Edit profile</button>
+            </header>
+            
+            <div class="profile-section">
+                <div class="profile-info">
+                    <div class="profile-avatar"></div>
+                    <div class="profile-details">
+                        <h3>MaChrist Amissah</h3>
+                        <p>AI-powered design course requirement</p>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-secondary">Account</button>
+                        <button class="btn-secondary">Settings</button>
+                    </div>
+                </div>
+                
+                <div class="profile-tabs">
+                    <button class="tab-btn">Course overview</button>
+                    <button class="tab-btn active">Documents</button>
+                    <button class="tab-btn">Colleagues</button>
+                    <button class="tab-btn">Payments</button>
+                </div>
+            </div>
+            
+            <div class="documents-section">
+                <div class="section-header">
+                    <h3>All Documents</h3>
+                    <button class="upload-btn">Upload document</button>
+                </div>
+                
+                <div class="documents-list">
+                    <div class="document-item">
+                        <div class="doc-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="doc-info">
+                            <h4>Proof of Identity</h4>
+                            <p>Government-issued ID (Passport, National ID) to verify the learner's identity</p>
+                            <div class="doc-meta">
+                                <span><i class="fas fa-paperclip"></i> 1 file</span>
+                                <span><i class="fas fa-calendar"></i> Uploaded 5/9/2024</span>
+                            </div>
+                        </div>
+                        <span class="doc-status approved">Approved</span>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="doc-icon"><i class="fas fa-id-card"></i></div>
+                        <div class="doc-info">
+                            <h4>Proof of Age</h4>
+                            <p>Birth certificate or Official ID if not covered under identity verification</p>
+                            <div class="doc-meta">
+                                <span><i class="fas fa-paperclip"></i> 1 file</span>
+                                <span><i class="fas fa-calendar"></i> Uploaded 5/9/2024</span>
+                            </div>
+                        </div>
+                        <span class="doc-status approved">Approved</span>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="doc-icon"><i class="fas fa-home"></i></div>
+                        <div class="doc-info">
+                            <h4>Proof of Address</h4>
+                            <p>Utility bill or equivalent to verify residential address</p>
+                            <div class="doc-meta">
+                                <span><i class="fas fa-paperclip"></i> 1 file</span>
+                                <span><i class="fas fa-calendar"></i> Uploaded 5/9/2024</span>
+                            </div>
+                        </div>
+                        <span class="doc-status under-review">Under review</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="courses-section">
+                <h3>Courses</h3>
+                <p>This houses all your data which has been uploaded to insights securely</p>
+                
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-image"></div>
+                        <div class="course-content">
+                            <h4>Visual arts</h4>
+                            <p>Lorem ipsum dolor sit amet consectetur. At vel elementum pellentesque commodo.</p>
+                            <button class="course-btn">VIEW COURSE</button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image"></div>
+                        <div class="course-content">
+                            <h4>Design & Branding</h4>
+                            <p>Lorem ipsum dolor sit amet consectetur. Molestie tincidunt pretium tincidunt magna. A.</p>
+                            <button class="course-btn">VIEW COURSE</button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image"></div>
+                        <div class="course-content">
+                            <h4>Traditional & Cultural Art</h4>
+                            <p>Purus massa condimentum montes pulvinar. Vulputate nisl sed enim tellus ut in.</p>
+                            <button class="course-btn">VIEW COURSE</button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image"></div>
+                        <div class="course-content">
+                            <h4>Traditional & Cultural Art</h4>
+                            <p>Purus massa condimentum montes pulvinar. Vulputate nisl sed enim tellus ut in.</p>
+                            <button class="course-btn">VIEW COURSE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/dashboard.js"></script>
+    <script src="js/learner-dashboard.js"></script>
+</body>
+</html>
