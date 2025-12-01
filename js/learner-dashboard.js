@@ -1,7 +1,9 @@
 // Learner Dashboard Specific Content
-function showSection(section) {
+function showSection(section, event) {
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-    event.target.closest('.nav-item').classList.add('active');
+    if (event) {
+        event.target.closest('.nav-item').classList.add('active');
+    }
     
     const mainContent = document.querySelector('.main-content');
     const sections = {

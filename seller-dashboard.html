@@ -3,59 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Seller dashboard — manage listings, upload art and track buyer interest on NextGen Innovators.">
+    <!-- Theme color for supported browsers (Chrome, Edge, Safari) -->
+    <meta name="theme-color" content="#1e3c72">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <title>Seller Dashboard - NextGen Innovators</title>
     <link rel="icon" type="image/png" href="images/nextGen logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/dashboard-styles.css">
+    <link rel="stylesheet" href="css/seller-dashboard.css">
 </head>
 <body>
+    <button class="mobile-sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar" title="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+
     <div class="dashboard-container">
         <aside class="sidebar seller-sidebar">
             <div class="sidebar-header">
                 <i class="fas fa-store"></i>
                 <h2>NextGen Seller</h2>
             </div>
-            <button class="mobile-sidebar-toggle" onclick="toggleSidebar()">
-                <i class="fas fa-bars"></i>
-            </button>
             <nav class="sidebar-nav">
                 <a href="seller-dashboard.html" class="nav-item active">
                     <i class="fas fa-chart-line"></i>
                     Dashboard
                 </a>
-                <a href="#marketplace" class="nav-item" onclick="showSection('marketplace'); return false;">
+                <a href="#marketplace" class="nav-item" onclick="showSection('marketplace', event); return false;">
                     <i class="fas fa-shopping-bag"></i>
                     Marketplace
                 </a>
-                <a href="#resources" class="nav-item" onclick="showSection('resources'); return false;">
+                <a href="#resources" class="nav-item" onclick="showSection('resources', event); return false;">
                     <i class="fas fa-folder-open"></i>
                     Resources
                 </a>
-                <a href="#messages" class="nav-item" onclick="showSection('messages'); return false;">
+                <a href="#messages" class="nav-item" onclick="showSection('messages', event); return false;">
                     <i class="fas fa-comments"></i>
                     Messages
                 </a>
                 
                 <div class="nav-section">Funding & Event Center</div>
-                <a href="#funding" class="nav-item" onclick="showSection('funding'); return false;">
+                <a href="#funding" class="nav-item" onclick="showSection('funding', event); return false;">
                     <i class="fas fa-hand-holding-usd"></i>
                     Funding requests
                 </a>
-                <a href="#events" class="nav-item" onclick="showSection('events'); return false;">
+                <a href="#events" class="nav-item" onclick="showSection('events', event); return false;">
                     <i class="fas fa-calendar-alt"></i>
                     Events
                 </a>
                 
                 <div class="nav-section">ACCOUNT PAGES</div>
-                <a href="#profile" class="nav-item" onclick="showSection('profile'); return false;">
+                <a href="#profile" class="nav-item" onclick="showSection('profile', event); return false;">
                     <i class="fas fa-user-tie"></i>
                     Working Profile
                 </a>
-                <a href="#notifications" class="nav-item" onclick="showSection('notifications'); return false;">
+                <a href="#notifications" class="nav-item" onclick="showSection('notifications', event); return false;">
                     <i class="fas fa-bell"></i>
                     Notifications
                 </a>
-                <a href="#teacher" class="nav-item" onclick="showSection('teacher'); return false;">
+                <a href="#teacher" class="nav-item" onclick="showSection('teacher', event); return false;">
                     <i class="fas fa-chalkboard-teacher"></i>
                     Become a Teacher
                 </a>
@@ -72,22 +78,41 @@
                     <h1>Welcome,</h1>
                     <p>Here's a snapshot of how investor-ready your business is</p>
                 </div>
-                <div class="header-actions">
-                    <button class="btn-outline"><i class="fas fa-route"></i> Take a tour</button>
-                    <button class="btn-outline"><i class="fas fa-chalkboard-teacher"></i> Become a Teacher</button>
-                    <button class="btn-primary"><i class="fas fa-upload"></i> Upload art</button>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Type here...">
+                    </div>
+                    <div class="header-icons">
+                        <button class="icon-btn notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                        <button class="icon-btn settings-btn" aria-label="Settings" title="Settings">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                        <div class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=John&background=3b82f6&color=fff" alt="User">
+                        </div>
+                    </div>
                 </div>
             </header>
+
+            <div class="action-buttons">
+                <button class="btn-outline"><i class="fas fa-route"></i> Take a tour</button>
+                <button class="btn-outline"><i class="fas fa-chalkboard-teacher"></i> Become a Teacher</button>
+                <button class="btn-primary"><i class="fas fa-upload"></i> Upload art</button>
+            </div>
             
             <div class="dashboard-grid">
                 <div class="progress-card">
                     <h3>Setup progress</h3>
-                    <div class="progress-info">
+                    <div class="progress-header">
                         <span>2/4 completed</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-60"></div>
+                        </div>
                         <span class="progress-percent">60%</span>
-                    </div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: 60%"></div>
                     </div>
                     
                     <div class="progress-items">
@@ -203,10 +228,263 @@
                         <button class="connect-btn">Connect</button>
                     </div>
                 </div>
+                
+                <button class="discover-more-btn">Discover more</button>
             </div>
+
+            <div class="two-column-section">
+                <div class="nextgen-ai-card">
+                    <div class="ai-header">
+                        <h3>NextGen AI</h3>
+                        <button class="read-more-btn">Read <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <p>Adding past funding history can boost profile discoverability</p>
+                    <div class="ai-image">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500&auto=format&fit=crop" alt="AI Assistant">
+                    </div>
+                </div>
+
+                <div class="top-conversations">
+                    <div class="section-header">
+                        <h3>Top Conversations</h3>
+                    </div>
+                    <div class="conversations-list">
+                        <div class="conversation-item">
+                            <div class="conversation-avatar">
+                                <img src="https://ui-avatars.com/api/?name=Sophie+R&background=ec4899&color=fff" alt="Sophie R.">
+                            </div>
+                            <div class="conversation-info">
+                                <h4>Sophie R.</h4>
+                                <p>Hi! I am interested in...</p>
+                            </div>
+                            <button class="reply-btn">REPLY</button>
+                        </div>
+                        <div class="conversation-item">
+                            <div class="conversation-avatar">
+                                <img src="https://ui-avatars.com/api/?name=Arno+Marie&background=ef4444&color=fff" alt="Arno Marie">
+                            </div>
+                            <div class="conversation-info">
+                                <h4>Arno Marie</h4>
+                                <p>I have open spaces, can...</p>
+                            </div>
+                            <button class="reply-btn">REPLY</button>
+                        </div>
+                        <div class="conversation-item">
+                            <div class="conversation-avatar">
+                                <img src="https://ui-avatars.com/api/?name=Ivan&background=f59e0b&color=fff" alt="Ivan">
+                            </div>
+                            <div class="conversation-info">
+                                <h4>Ivan</h4>
+                                <p>I would like I can...</p>
+                            </div>
+                            <button class="reply-btn">REPLY</button>
+                        </div>
+                        <div class="conversation-item">
+                            <div class="conversation-avatar">
+                                <img src="https://ui-avatars.com/api/?name=Peterson&background=10b981&color=fff" alt="Peterson">
+                            </div>
+                            <div class="conversation-info">
+                                <h4>Peterson</h4>
+                                <p>I want your premier...</p>
+                            </div>
+                            <button class="reply-btn">REPLY</button>
+                        </div>
+                        <div class="conversation-item">
+                            <div class="conversation-avatar">
+                                <img src="https://ui-avatars.com/api/?name=Nick+Daniel&background=6366f1&color=fff" alt="Nick Daniel">
+                            </div>
+                            <div class="conversation-info">
+                                <h4>Nick Daniel</h4>
+                                <p>Great work</p>
+                            </div>
+                            <button class="reply-btn">REPLY</button>
+                        </div>
+                    </div>
+                    <button class="view-messages-btn">Go to messages</button>
+                </div>
+
+                <div class="digital-agreements">
+                    <div class="section-header">
+                        <h3>Digital Agreements</h3>
+                        <a href="#" class="view-link">View documents</a>
+                    </div>
+                    <p class="section-subtitle">Quick summary of documents signed</p>
+                    <div class="agreements-list">
+                        <div class="agreement-item">
+                            <div class="agreement-icon local-artist">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="agreement-info">
+                                <h4>Local Artist <span class="badge-overdue">Overdue</span></h4>
+                                <p>Market Report · <i class="fas fa-calendar"></i> Created 1/26/24 · <i class="fas fa-clock"></i> Exp 1/26/24</p>
+                            </div>
+                            <button class="agreement-action-btn" aria-label="More actions" title="More actions">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        <div class="agreement-item">
+                            <div class="agreement-icon nda">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="agreement-info">
+                                <h4>Non-Disclosure Agreement <span class="badge-sent">Sent</span></h4>
+                                <p>Maylyn Higuchi · <i class="fas fa-calendar"></i> Created 1/14/24 · <i class="fas fa-clock"></i> Exp 1/26/24</p>
+                            </div>
+                            <button class="agreement-action-btn" aria-label="More actions" title="More actions">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        <div class="agreement-item">
+                            <div class="agreement-icon draft">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="agreement-info">
+                                <h4>Investment Agreement Draft <span class="badge-in-progress">In Progress</span></h4>
+                                <p>Seymonie Dipper · <i class="fas fa-calendar"></i> Created 12/8/25 · <i class="fas fa-clock"></i> Exp Undated</p>
+                            </div>
+                            <button class="agreement-action-btn" aria-label="More actions" title="More actions">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        <div class="agreement-item">
+                            <div class="agreement-icon growth">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="agreement-info">
+                                <h4>SME Growth Predictions 2024</h4>
+                                <p>Market Report · <i class="fas fa-calendar"></i> Created 1/12/24 · <i class="fas fa-clock"></i> Exp 1/12/25</p>
+                            </div>
+                            <button class="agreement-action-btn" aria-label="More actions" title="More actions">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="agreement-stats">
+                        <div class="stat-box pending">
+                            <div class="stat-number">1</div>
+                            <div class="stat-label"><i class="fas fa-clock"></i> Pending Signature</div>
+                        </div>
+                        <div class="stat-box under-review">
+                            <div class="stat-number">1</div>
+                            <div class="stat-label"><i class="fas fa-eye"></i> Under Review</div>
+                        </div>
+                        <div class="stat-box completed">
+                            <div class="stat-number">1</div>
+                            <div class="stat-label"><i class="fas fa-check"></i> Completed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-widgets">
+                <h3>Dashboard Widgets</h3>
+                <div class="widgets-grid">
+                    <button class="widget-btn">
+                        <i class="fas fa-user-check"></i> Onboarding
+                    </button>
+                    <button class="widget-btn">
+                        <i class="fas fa-chart-pie"></i> Readiness
+                    </button>
+                    <button class="widget-btn">
+                        <i class="fas fa-user"></i> Profile
+                    </button>
+                    <button class="widget-btn">
+                        <i class="fas fa-dollar-sign"></i> Investments
+                    </button>
+                    <button class="widget-btn">
+                        <i class="fas fa-search"></i> Investor search
+                    </button>
+                    <button class="widget-btn">
+                        <i class="fas fa-comments"></i> Messages
+                    </button>
+                    <button class="widget-btn">
+                        <i class="fas fa-file-signature"></i> Aggreements
+                    </button>
+                    <button class="widget-btn">
+                        <i class="fas fa-cog"></i> Settings
+                    </button>
+                </div>
+            </div>
+
+            <footer class="dashboard-footer">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="#">Pricing</a></li>
+                            <li><a href="#">Solutions</a></li>
+                            <li><a href="#">Education</a></li>
+                            <li><a href="#">Team plans</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>About us</h4>
+                        <ul>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Branding</a></li>
+                            <li><a href="#">Newsroom</a></li>
+                            <li><a href="#">Partnerships</a></li>
+                            <li><a href="#">Affiliates</a></li>
+                            <li><a href="#">careers</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Help and support</h4>
+                        <ul>
+                            <li><a href="#">Help center</a></li>
+                            <li><a href="#">Contact us</a></li>
+                            <li><a href="#">Privacy & Terms</a></li>
+                            <li><a href="#">Safety information</a></li>
+                            <li><a href="#">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Community</h4>
+                        <ul>
+                            <li><a href="#">Angencies</a></li>
+                            <li><a href="#">Freelancers</a></li>
+                            <li><a href="#">Engineers</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section app-downloads">
+                        <a href="#" class="app-store-btn">
+                            <i class="fab fa-apple"></i>
+                            <div>
+                                <small>Download on the</small>
+                                <strong>App Store</strong>
+                            </div>
+                        </a>
+                        <a href="#" class="google-play-btn">
+                            <i class="fab fa-google-play"></i>
+                            <div>
+                                <small>GET IT ON</small>
+                                <strong>Google Play</strong>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>@copyright 2022</p>
+                    <div class="footer-links">
+                        <a href="#">Help</a>
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <select class="language-select" aria-label="Language selector">
+                        <option>English (United States)</option>
+                        <option>Español</option>
+                        <option>Français</option>
+                    </select>
+                </div>
+            </footer>
         </main>
     </div>
-    <script src="js/dashboard.js"></script>
-    <script src="js/seller-dashboard.js"></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/seller-dashboard.js" defer></script>
 </body>
 </html>

@@ -5,115 +5,162 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    height: 100vh;
-    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #f0f2f5;
+    padding: 2rem;
+    background: #e8ecf0;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.1;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.auth-container {
+    position: relative;
+    z-index: 1;
 }
 
 .auth-container {
     display: flex;
     height: auto;
-    width: 85vw;
+    width: 92vw;
     max-width: 1200px;
-    background: white;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    margin: 2rem 0;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    margin-right: 1rem;
+    margin-left: auto;
+    gap: 1rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
 }
 
 .auth-left {
-    flex: 1;
+    flex: 0 0 48%;
     position: relative;
     overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    background: white;
 }
 
 .art-image {
     width: 100%;
     height: 100%;
-    background-size: cover;
+    background-size: 110%;
     background-position: center;
+    background-repeat: no-repeat;
+    display: block;
+    min-height: 700px;
+    transition: background-size 0.5s ease;
+    margin-right: auto;
 }
 
 .learner-art {
-    background: url('../images/Leaner SignUp.png') center/cover no-repeat;
+    background-image: url("../images/Leaner SignUp.png");
 }
 
 .seller-art {
-    background: url('../images/Seller SignUp.png') center/cover no-repeat;
+    background-image: url("../images/Seller SignUp.png");
 }
 
 .buyer-art {
-    background: url('../images/Buyer SignUp.png') center/cover no-repeat;
+    background-image: url("../images/Buyer SignUp.png");
 }
 
 .auth-right {
-    flex: 1;
+    flex: 0 0 35%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 3rem;
+    padding: 2.75rem 2.25rem;
     background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    align-self: center;
+    margin: auto;
 }
 
 .auth-form {
     width: 100%;
-    max-width: 400px;
+    max-width: 100%;
 }
 
 .auth-form h1 {
-    font-size: 2.2rem;
+    font-size: 1.875rem;
     font-weight: 700;
-    color: #1f2937;
-    margin-bottom: 0.75rem;
+    color: #111827;
+    margin-bottom: 0.625rem;
+    letter-spacing: -0.015em;
 }
 
 .buyer-title {
-    color: #1f2937;
+    color: #111827;
+}
+
+.seller-title {
+    color: #111827;
 }
 
 .auth-subtitle {
     color: #6b7280;
-    margin-bottom: 2.5rem;
-    font-size: 1rem;
-    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
 }
 
 .social-buttons {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 2rem;
+    gap: 0.625rem;
+    margin-bottom: 1rem;
 }
 
 .social-btn {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    padding: 0.875rem 1rem;
+    justify-content: flex-start;
+    gap: 0.875rem;
+    padding: 0.6875rem 0.875rem;
     border: 1px solid #e5e7eb;
-    background: white;
-    border-radius: 8px;
-    font-size: 1rem;
+    background: #ffffff;
+    border-radius: 6px;
+    font-size: 0.8125rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.15s ease;
     color: #374151;
-    text-align: center;
+    text-align: left;
 }
 
 .social-btn:hover {
     border-color: #d1d5db;
-    background: #f9fafb;
+    background: #fafafa;
 }
 
 .social-btn i {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
+    width: 18px;
+    text-align: center;
 }
 
 .google-btn i { color: #DB4437; }
@@ -123,44 +170,66 @@ body {
 
 .primary-btn {
     width: 100%;
-    padding: 1rem;
-    background: #2ecc71;
+    padding: 0.75rem 1rem;
+    background: #eab308;
     color: white;
     border: none;
-    border-radius: 8px;
-    font-size: 1.1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s;
-    margin-bottom: 1.5rem;
+    transition: all 0.2s ease;
+    margin-bottom: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    box-shadow: none;
 }
 
 .primary-btn:hover {
-    background: #27ae60;
+    background: #ca8a04;
+}
+
+.seller-btn {
+    background: #2563eb;
+}
+
+.seller-btn:hover {
+    background: #1d4ed8;
 }
 
 .buyer-btn {
-    background: #4ade80;
+    background: #10b981;
 }
 
 .buyer-btn:hover {
-    background: #22c55e;
+    background: #059669;
 }
 
 .login-text {
     text-align: center;
     color: #6b7280;
-    font-size: 0.9rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
 }
 
 .login-link {
-    color: #2563eb;
+    color: #eab308;
     text-decoration: none;
     font-weight: 500;
+}
+
+.learner-signup .login-link {
+    color: #eab308;
+}
+
+.seller-signup .login-link {
+    color: #2563eb;
+}
+
+.buyer-signup .login-link {
+    color: #10b981;
 }
 
 .login-link:hover {
@@ -171,26 +240,104 @@ body {
     .auth-container {
         flex-direction: column;
         height: auto;
-        width: 90vw;
-        margin: 2rem 0;
+        width: 94vw;
+        max-width: 700px;
+        gap: 2rem;
     }
 
     .auth-left {
-        min-height: 300px;
+        flex: none;
+        width: 100%;
+    }
+    
+    .art-image {
+        min-height: 400px;
+    }
+    
+    .auth-right {
+        flex: none;
+        width: 100%;
+        padding: 3rem 2.5rem;
     }
 }
 
 @media (max-width: 768px) {
+    body {
+        padding: 1.5rem 1rem;
+    }
+    
+    .auth-container {
+        width: 96vw;
+        gap: 1.5rem;
+    }
+
+    .auth-left {
+        border-radius: 20px;
+    }
+    
+    .art-image {
+        min-height: 300px;
+    }
+
     .auth-right {
-        padding: 2rem;
+        padding: 2.5rem 2rem;
+        border-radius: 20px;
     }
 
     .auth-form h1 {
-        font-size: 1.8rem;
+        font-size: 2rem;
     }
 
     .auth-subtitle {
         font-size: 0.9rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.75rem;
+    }
+}
+
+/* Small devices tweaks */
+@media (max-width: 480px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+    
+    .auth-container {
+        width: 100%;
+        gap: 1.25rem;
+    }
+
+    .auth-left {
+        border-radius: 16px;
+    }
+    
+    .art-image {
+        min-height: 250px;
+    }
+
+    .auth-right {
+        padding: 2rem 1.5rem;
+        border-radius: 16px;
+    }
+
+    .auth-form {
+        max-width: 100%;
+    }
+
+    .auth-form h1 {
+        font-size: 1.75rem;
+    }
+
+    .social-buttons {
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .social-btn {
+        padding: 0.7rem 0.875rem;
+        font-size: 0.9rem;
+    }
+
+    .primary-btn {
+        padding: 0.85rem;
+        font-size: 0.95rem;
     }
 }

@@ -5,12 +5,14 @@ function toggleSidebar() {
 }
 
 // Show different sections
-function showSection(section) {
+function showSection(section, event) {
     // Update active nav item
     document.querySelectorAll('.nav-item').forEach(item => {
         item.classList.remove('active');
     });
-    event.target.closest('.nav-item').classList.add('active');
+    if (event) {
+        event.target.closest('.nav-item').classList.add('active');
+    }
     
     // Hide all sections
     const mainContent = document.querySelector('.main-content');

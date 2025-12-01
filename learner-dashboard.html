@@ -3,55 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learner dashboard — access courses, upload documents and manage your learning profile on NextGen Innovators.">
+    <!-- Theme color for supported browsers (Chrome, Edge, Safari) -->
+    <meta name="theme-color" content="#1e3c72">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <title>Learner Dashboard - NextGen Innovators</title>
     <link rel="icon" type="image/png" href="images/nextGen logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/dashboard-styles.css">
 </head>
 <body>
+    <button class="mobile-sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar" title="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+
     <div class="dashboard-container">
         <aside class="sidebar learner-sidebar">
             <div class="sidebar-header">
                 <i class="fas fa-graduation-cap"></i>
                 <h2>NextGen Learner</h2>
             </div>
-            <button class="mobile-sidebar-toggle" onclick="toggleSidebar()">
-                <i class="fas fa-bars"></i>
-            </button>
             <nav class="sidebar-nav">
                 <a href="learner-dashboard.html" class="nav-item active">
                     <i class="fas fa-chart-line"></i>
                     Dashboard
                 </a>
-                <a href="#courses" class="nav-item" onclick="showSection('courses'); return false;">
+                <a href="#courses" class="nav-item" onclick="showSection('courses', event); return false;">
                     <i class="fas fa-book"></i>
                     Courses
                 </a>
-                <a href="#resources" class="nav-item" onclick="showSection('resources'); return false;">
+                <a href="#resources" class="nav-item" onclick="showSection('resources', event); return false;">
                     <i class="fas fa-folder-open"></i>
                     Resources
                 </a>
-                <a href="#messages" class="nav-item" onclick="showSection('messages'); return false;">
+                <a href="#messages" class="nav-item" onclick="showSection('messages', event); return false;">
                     <i class="fas fa-comments"></i>
                     Messages
                 </a>
                 
                 <div class="nav-section">DATA CENTER</div>
-                <a href="#completed" class="nav-item" onclick="showSection('completed'); return false;">
+                <a href="#completed" class="nav-item" onclick="showSection('completed', event); return false;">
                     <i class="fas fa-check-circle"></i>
                     Courses Completed
                 </a>
-                <a href="#certificates" class="nav-item" onclick="showSection('certificates'); return false;">
+                <a href="#certificates" class="nav-item" onclick="showSection('certificates', event); return false;">
                     <i class="fas fa-certificate"></i>
                     Certificates
                 </a>
                 
                 <div class="nav-section">ACCOUNT PAGES</div>
-                <a href="#profile" class="nav-item" onclick="showSection('profile'); return false;">
+                <a href="#profile" class="nav-item" onclick="showSection('profile', event); return false;">
                     <i class="fas fa-user"></i>
                     Studies Profile
                 </a>
-                <a href="#notifications" class="nav-item" onclick="showSection('notifications'); return false;">
+                <a href="#notifications" class="nav-item" onclick="showSection('notifications', event); return false;">
                     <i class="fas fa-bell"></i>
                     Notifications
                 </a>
@@ -137,6 +142,45 @@
                         </div>
                         <span class="doc-status under-review">Under review</span>
                     </div>
+                    
+                    <div class="document-item">
+                        <div class="doc-icon"><i class="fas fa-file-signature"></i></div>
+                        <div class="doc-info">
+                            <h4>Enrolment Form</h4>
+                            <p>A complete course application form</p>
+                            <div class="doc-meta">
+                                <span><i class="fas fa-paperclip"></i> 1 file</span>
+                                <span><i class="fas fa-calendar"></i> Uploaded 5/9/2024</span>
+                            </div>
+                        </div>
+                        <span class="doc-status approved">Approved</span>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="doc-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="doc-info">
+                            <h4>Recommendation Letter</h4>
+                            <p>For specialized courses</p>
+                            <div class="doc-meta">
+                                <span><i class="fas fa-paperclip"></i> 1 file</span>
+                                <span><i class="fas fa-calendar"></i> Uploaded 5/9/2024</span>
+                            </div>
+                        </div>
+                        <span class="doc-status approved">Approved</span>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="doc-icon"><i class="fas fa-camera"></i></div>
+                        <div class="doc-info">
+                            <h4>Passport-Sized Photograph</h4>
+                            <p>A recent photo for learner profile and identification purposes</p>
+                            <div class="doc-meta">
+                                <span><i class="fas fa-paperclip"></i> 1 file</span>
+                                <span><i class="fas fa-calendar"></i> Uploaded 5/9/2024</span>
+                            </div>
+                        </div>
+                        <span class="doc-status pending">Pending</span>
+                    </div>
                 </div>
             </div>
             
@@ -146,7 +190,7 @@
                 
                 <div class="courses-grid">
                     <div class="course-card">
-                        <div class="course-image"></div>
+                        <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&auto=format&fit=crop');"></div>
                         <div class="course-content">
                             <h4>Visual arts</h4>
                             <p>Lorem ipsum dolor sit amet consectetur. At vel elementum pellentesque commodo.</p>
@@ -155,7 +199,7 @@
                     </div>
                     
                     <div class="course-card">
-                        <div class="course-image"></div>
+                        <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&auto=format&fit=crop');"></div>
                         <div class="course-content">
                             <h4>Design & Branding</h4>
                             <p>Lorem ipsum dolor sit amet consectetur. Molestie tincidunt pretium tincidunt magna. A.</p>
@@ -164,7 +208,7 @@
                     </div>
                     
                     <div class="course-card">
-                        <div class="course-image"></div>
+                        <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=400&auto=format&fit=crop');"></div>
                         <div class="course-content">
                             <h4>Traditional & Cultural Art</h4>
                             <p>Purus massa condimentum montes pulvinar. Vulputate nisl sed enim tellus ut in.</p>
@@ -173,7 +217,7 @@
                     </div>
                     
                     <div class="course-card">
-                        <div class="course-image"></div>
+                        <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1536924940846-227afb31e2a5?w=400&auto=format&fit=crop');"></div>
                         <div class="course-content">
                             <h4>Traditional & Cultural Art</h4>
                             <p>Purus massa condimentum montes pulvinar. Vulputate nisl sed enim tellus ut in.</p>
@@ -182,9 +226,76 @@
                     </div>
                 </div>
             </div>
+            
+            <footer class="dashboard-footer">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="#">Pricing</a></li>
+                            <li><a href="#">Solutions</a></li>
+                            <li><a href="#">Education</a></li>
+                            <li><a href="#">Team plans</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>About us</h4>
+                        <ul>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Branding</a></li>
+                            <li><a href="#">Newsroom</a></li>
+                            <li><a href="#">Partnerships</a></li>
+                            <li><a href="#">Affiliates</a></li>
+                            <li><a href="#">Careers</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Help and support</h4>
+                        <ul>
+                            <li><a href="#">Help center</a></li>
+                            <li><a href="#">Contact us</a></li>
+                            <li><a href="#">Privacy & terms</a></li>
+                            <li><a href="#">Safety Information</a></li>
+                            <li><a href="#">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Community</h4>
+                        <ul>
+                            <li><a href="#">Anglicists</a></li>
+                            <li><a href="#">Freelancers</a></li>
+                            <li><a href="#">Engineers</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-apps">
+                        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on App Store">
+                        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play">
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>@copyright 2023 <a href="#">Help</a> <a href="#">Privacy</a> <a href="#">Terms</a></p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="footer-language">
+                        <select aria-label="Select language">
+                            <option>English (United States)</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                        </select>
+                    </div>
+                </div>
+            </footer>
         </main>
     </div>
-    <script src="js/dashboard.js"></script>
-    <script src="js/learner-dashboard.js"></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/learner-dashboard.js" defer></script>
 </body>
 </html>
